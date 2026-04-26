@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Giriş Yap{% endblock %}
+{% block meta_description %}Odak'a giriş yap veya yeni hesap oluştur. Hedeflerini belirle, görevlerini takip et.{% endblock %}
+
+{% block navbar %}
+<!-- Giriş sayfasında minimal navbar -->
+<nav class="navbar sticky-top odak-navbar">
+    <div class="container justify-content-center">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <div class="odak-brand-icon">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <span class="fw-bold fs-4 odak-brand-text">Odak</span>
+        </a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<!-- Animated Background Orbs -->
+<div class="odak-bg-orbs">
+    <div class="odak-orb odak-orb-1"></div>
+    <div class="odak-orb odak-orb-2"></div>
+    <div class="odak-orb odak-orb-3"></div>
+</div>
+
+<div class="container position-relative" style="z-index: 2;">
+    <div class="row justify-content-center align-items-center min-vh-100 py-5">
+        <div class="col-11 col-sm-8 col-md-6 col-lg-5 col-xl-4">
+
+            <!-- Brand Header -->
+            <div class="text-center mb-4 odak-fade-in">
+                <img src="/static/img/hero.png" alt="Odak Hero" class="img-fluid mb-3 rounded shadow-lg border border-secondary-subtle" style="max-width: 140px; object-fit: cover;">
+                <h1 class="fw-bold fs-2 odak-brand-text mb-1">Odak</h1>
+                <p class="text-secondary small">Hedeflerine odaklan, başarıya ulaş</p>
+            </div>
+
+            <!-- Auth Card -->
+            <div class="card odak-glass-card border-0 shadow-lg odak-slide-up">
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Tab Nav -->
+                    <ul class="nav nav-pills odak-auth-tabs mb-4" id="authTabs" role="tablist">
+                        <li class="nav-item flex-fill" role="presentation">
+                            <button class="nav-link active w-100 fw-semibold" id="login-tab"
+                                    data-bs-toggle="pill" data-bs-target="#login-panel"
+                                    type="button" role="tab">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Giriş Yap
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill" role="presentation">
+                            <button class="nav-link w-100 fw-semibold" id="register-tab"
+                                    data-bs-toggle="pill" data-bs-target="#register-panel"
+                                    type="button" role="tab">
+                                <i class="bi bi-person-plus me-1"></i> Kayıt Ol
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="authTabContent">
+
+                        <!-- ─── LOGIN FORM ─── -->
+                        <div class="tab-pane fade show active" id="login-panel" role="tabpanel">
+                            <form id="login-form" class="needs-validation" novalidate>
+                                <!-- E-posta -->
+                                <div class="mb-3">
+                                    <label for="login-email" class="form-label small fw-medium text-uppercase text-secondary letter-spacing-1">
+                                        E-posta
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text odak-input-icon"><i class="bi bi-envelope"></i></span>
+                                        <input type="email" class="form-control odak-input" id="login-email"
+                                               placeholder="ornek@email.com" required>
+                                        <div class="invalid-feedback">Geçerli bir e-posta adresi girin.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Şifre -->
+                                <div class="mb-4">
+                                    <label for="login-password" class="form-label small fw-medium text-uppercase text-secondary letter-spacing-1">
+                                        Şifre
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text odak-input-icon"><i class="bi bi-lock"></i></span>
+                                        <input type="password" class="form-control odak-input" id="login-password"
+                                               placeholder="••••••••" required minlength="6">
+                                        <button class="btn btn-outline-secondary border-secondary-subtle" type="button"
+                                                onclick="togglePasswordVisibility(this, 'login-password')">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <div class="invalid-feedback">Şifre en az 6 karakter olmalıdır.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Submit -->
+                                <button type="submit" class="btn odak-btn-primary w-100 py-2 fw-semibold" id="login-btn">
+                                    <span id="login-btn-text">Giriş Yap</span>
+                                    <span id="login-spinner" class="spinner-border spinner-border-sm d-none ms-2" role="status"></span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- ─── REGISTER FORM ─── -->
+                        <div class="tab-pane fade" id="register-panel" role="tabpanel">
+                            <form id="register-form" class="needs-validation" novalidate>
+                                <!-- Kullanıcı Adı -->
+                                <div class="mb-3">
+                                    <label for="register-username" class="form-label small fw-medium text-uppercase text-secondary letter-spacing-1">
+                                        Kullanıcı Adı
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text odak-input-icon"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control odak-input" id="register-username"
+                                               placeholder="kullanici_adi" required minlength="3" maxlength="50"
+                                               pattern="[a-zA-Z0-9_]+">
+                                        <div class="invalid-feedback">Kullanıcı adı 3-50 karakter, harf/rakam/_ içermelidir.</div>
+                                    </div>
+                                </div>
+
+                                <!-- E-posta -->
+                                <div class="mb-3">
+                                    <label for="register-email" class="form-label small fw-medium text-uppercase text-secondary letter-spacing-1">
+                                        E-posta
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text odak-input-icon"><i class="bi bi-envelope"></i></span>
+                                        <input type="email" class="form-control odak-input" id="register-email"
+                                               placeholder="ornek@email.com" required>
+                                        <div class="invalid-feedback">Geçerli bir e-posta adresi girin.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Şifre -->
+                                <div class="mb-4">
+                                    <label for="register-password" class="form-label small fw-medium text-uppercase text-secondary letter-spacing-1">
+                                        Şifre
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text odak-input-icon"><i class="bi bi-lock"></i></span>
+                                        <input type="password" class="form-control odak-input" id="register-password"
+                                               placeholder="En az 6 karakter" required minlength="6">
+                                        <button class="btn btn-outline-secondary border-secondary-subtle" type="button"
+                                                onclick="togglePasswordVisibility(this, 'register-password')">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <div class="invalid-feedback">Şifre en az 6 karakter olmalıdır.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Submit -->
+                                <button type="submit" class="btn odak-btn-accent w-100 py-2 fw-semibold" id="register-btn">
+                                    <span id="register-btn-text"><i class="bi bi-person-plus me-1"></i> Hesap Oluştur</span>
+                                    <span id="register-spinner" class="spinner-border spinner-border-sm d-none ms-2" role="status"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+{% block extra_scripts %}
+<script src="/static/js/auth.js"></script>
+{% endblock %}

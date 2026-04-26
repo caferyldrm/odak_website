@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Kontrol Paneli{% endblock %}
+{% block meta_description %}Odak kontrol paneli - hedeflerini, görevlerini ve ilerleni görüntüle.{% endblock %}
+
+{% block content %}
+<!-- Background Subtle Orbs -->
+<div class="odak-bg-orbs">
+    <div class="odak-orb odak-orb-1" style="opacity: 0.3;"></div>
+    <div class="odak-orb odak-orb-2" style="opacity: 0.2;"></div>
+</div>
+
+<div class="container position-relative py-4" style="z-index: 2;">
+
+    <!-- ─── Welcome Header ─── -->
+    <div class="mb-4 odak-fade-in">
+        <h2 class="fw-bold text-white mb-1">
+            Merhaba, <span class="odak-brand-text" id="welcome-name">Kullanıcı</span> 👋
+        </h2>
+        <p class="text-secondary mb-0">Bugün hedeflerine bir adım daha yaklaş.</p>
+    </div>
+
+    <!-- ─── Stats Cards ─── -->
+    <div class="row g-3 mb-4 odak-slide-up">
+        <!-- Active Goals -->
+        <div class="col-6 col-lg-3">
+            <div class="card odak-stat-card h-100 border-0">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="odak-stat-icon odak-stat-icon-purple">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+                        <small class="text-uppercase text-secondary fw-medium" style="font-size: .65rem; letter-spacing: 1px;">Hedefler</small>
+                    </div>
+                    <h3 class="fw-bold text-white mb-0" id="stat-goals">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Tasks -->
+        <div class="col-6 col-lg-3">
+            <div class="card odak-stat-card h-100 border-0">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="odak-stat-icon odak-stat-icon-green">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <small class="text-uppercase text-secondary fw-medium" style="font-size: .65rem; letter-spacing: 1px;">Tamamlanan</small>
+                    </div>
+                    <h3 class="fw-bold text-white mb-0" id="stat-completed">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- XP -->
+        <div class="col-6 col-lg-3">
+            <div class="card odak-stat-card h-100 border-0">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="odak-stat-icon odak-stat-icon-cyan">
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <small class="text-uppercase text-secondary fw-medium" style="font-size: .65rem; letter-spacing: 1px;">XP</small>
+                    </div>
+                    <h3 class="fw-bold text-white mb-0" id="stat-xp">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Streak -->
+        <div class="col-6 col-lg-3">
+            <div class="card odak-stat-card h-100 border-0">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="odak-stat-icon odak-stat-icon-amber">
+                            <i class="bi bi-fire"></i>
+                        </div>
+                        <small class="text-uppercase text-secondary fw-medium" style="font-size: .65rem; letter-spacing: 1px;">Seri</small>
+                    </div>
+                    <h3 class="fw-bold text-white mb-0" id="stat-streak">0 <small class="fs-6 fw-normal text-secondary">gün</small></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── XP Progress Bar ─── -->
+    <div class="card odak-glass-card border-0 mb-4 odak-slide-up" style="animation-delay: .15s;">
+        <div class="card-body p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small fw-medium text-light">
+                    <i class="bi bi-lightning-fill text-warning me-1"></i>
+                    Seviye <span id="xp-level" class="fw-bold">1</span>
+                </span>
+                <span class="small text-secondary"><span id="xp-current">0</span> / <span id="xp-needed">100</span> XP</span>
+            </div>
+            <div class="progress odak-progress" style="height: 8px;">
+                <div class="progress-bar odak-progress-bar" id="xp-progress-bar" role="progressbar"
+                     style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Bugünün Planı (AI Destekli) ─── -->
+    <div id="today-plan-area" class="mb-4 odak-slide-up" style="animation-delay: .2s;">
+        <!-- JS tarafından doldurulacak -->
+    </div>
+
+    <!-- ─── Empty State / Goal Area ─── -->
+    <div class="card odak-glass-card border-0 odak-slide-up" style="animation-delay: .3s;" id="goals-area">
+        <div class="card-body p-5 text-center">
+            <div class="odak-empty-icon mx-auto mb-3">
+                <i class="bi bi-plus-lg fs-2"></i>
+            </div>
+            <h4 class="fw-semibold text-white mb-2">Hedef belirlemeye hazır mısın?</h4>
+            <p class="text-secondary mb-4 mx-auto" style="max-width: 380px;">
+                İlk hedefini oluştur ve başarıya giden yolda ilk adımını at.
+            </p>
+            <button class="btn odak-btn-primary px-4 py-2 fw-semibold" id="btn-new-goal"
+                    data-bs-toggle="modal" data-bs-target="#goalModal">
+                <i class="bi bi-plus-circle me-1"></i> İlk Hedefini Oluştur
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ─── Goal Create Modal ─── -->
+<div class="modal fade" id="goalModal" tabindex="-1" aria-labelledby="goalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content odak-modal">
+            <div class="modal-header border-bottom border-secondary-subtle">
+                <h5 class="modal-title fw-semibold" id="goalModalLabel">
+                    <i class="bi bi-lightning-charge me-2 text-warning"></i>Yeni Hedef Oluştur
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="goal-form" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="goal-title" class="form-label small fw-medium">Hedef Başlığı</label>
+                        <input type="text" class="form-control odak-input" id="goal-title"
+                               placeholder="Örn: İngilizce B2 sertifikası al" required>
+                        <div class="invalid-feedback">Bir hedef başlığı girin.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="goal-description" class="form-label small fw-medium">Açıklama</label>
+                        <textarea class="form-control odak-input" id="goal-description" rows="3"
+                                  placeholder="Hedefini detaylı açıkla..."></textarea>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label for="goal-category" class="form-label small fw-medium">Kategori</label>
+                            <select class="form-select odak-input" id="goal-category">
+                                <option value="">Seçin</option>
+                                <option value="kariyer">💼 Kariyer</option>
+                                <option value="egitim">📚 Eğitim</option>
+                                <option value="saglik">🏃 Sağlık</option>
+                                <option value="kisisel">🌱 Kişisel Gelişim</option>
+                                <option value="finans">💰 Finans</option>
+                                <option value="diger">📌 Diğer</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label for="goal-target-date" class="form-label small fw-medium">Hedef Tarihi</label>
+                            <input type="date" class="form-control odak-input" id="goal-target-date">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top border-secondary-subtle">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn odak-btn-primary px-4" id="btn-save-goal">
+                    <i class="bi bi-check-lg me-1"></i> Oluştur
+                </button>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── AI Quiz Modal ─── -->
+<div class="modal fade" id="quizModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content text-light" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+            <div class="modal-header border-bottom border-secondary-subtle">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-patch-question-fill text-warning me-2"></i>Bilgi Sınavı
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat" id="btn-close-quiz"></button>
+            </div>
+            <div class="modal-body p-4" id="quiz-modal-body">
+                <div class="text-center py-5" id="quiz-loading">
+                    <div class="spinner-border text-info" role="status"></div>
+                    <p class="mt-3 text-secondary">AI Soruları Hazırlıyor...</p>
+                </div>
+                <div id="quiz-content" style="display:none;">
+                    <!-- JS ile Doldurulacak Soru Alanı -->
+                </div>
+            </div>
+            <div class="modal-footer border-top border-secondary-subtle" id="quiz-footer" style="display:none;">
+                <button type="button" class="btn odak-btn-primary px-4 w-100" id="btn-submit-quiz">Önizlemeyi Bitir ve Sınavı Tamamla</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

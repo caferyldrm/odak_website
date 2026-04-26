@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Başarımlar{% endblock %}
+{% block meta_description %}Odak Başarımlar — Kazandığın rozetleri ve ilerleme durumunu gör.{% endblock %}
+
+{% block content %}
+<!-- Background Subtle Orbs -->
+<div class="odak-bg-orbs">
+    <div class="odak-orb odak-orb-1" style="opacity: 0.3;"></div>
+    <div class="odak-orb odak-orb-2" style="opacity: 0.2;"></div>
+</div>
+
+<div class="container position-relative py-4" style="z-index: 2;">
+
+    <!-- Page Header -->
+    <div class="mb-4 odak-fade-in">
+        <h2 class="fw-bold text-white mb-1">
+            <i class="bi bi-trophy me-2" style="color: #fbbf24;"></i>Başarımlar
+        </h2>
+        <p class="text-secondary mb-0">Hedeflerine ulaştıkça rozetler kazan ve ilerlemeyi takip et.</p>
+    </div>
+
+    <!-- Loading -->
+    <div id="achievements-loading" class="text-center py-5 odak-fade-in">
+        <div class="spinner-border text-info" role="status"></div>
+        <p class="mt-3 text-secondary">Başarımlar yükleniyor...</p>
+    </div>
+
+    <!-- Content -->
+    <div id="achievements-content" style="display: none;">
+        <!-- Stats Header -->
+        <div class="card odak-glass-card border-0 mb-4 odak-slide-up">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div>
+                        <h5 class="fw-bold text-white mb-1">🏅 Rozet Koleksiyonu</h5>
+                        <p class="text-secondary mb-0 small">Görevleri tamamla, serileri sürdür, seviyeleri aş!</p>
+                    </div>
+                    <div class="achievement-header-stats">
+                        <div class="achievement-stat-item">
+                            <div class="achievement-stat-value" id="ach-unlocked-count">0</div>
+                            <div class="achievement-stat-label">Kazanılan</div>
+                        </div>
+                        <div class="achievement-stat-item">
+                            <div class="achievement-stat-value" id="ach-total-count">0</div>
+                            <div class="achievement-stat-label">Toplam</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Overall Progress -->
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small class="text-secondary fw-medium">Genel İlerleme</small>
+                        <small class="text-secondary fw-medium" id="ach-progress-pct">0%</small>
+                    </div>
+                    <div class="progress odak-progress" style="height: 8px;">
+                        <div class="progress-bar odak-progress-bar" id="ach-progress-bar"
+                             role="progressbar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Grid -->
+        <div class="achievement-grid" id="achievement-grid">
+            <!-- JS ile doldurulacak -->
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/achievements.js"></script>
+{% endblock %}

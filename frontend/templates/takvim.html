@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Takvim{% endblock %}
+{% block meta_description %}Odak Takvim — Görevlerini aylık takvim üzerinde görüntüle ve takip et.{% endblock %}
+
+{% block content %}
+<!-- Background Subtle Orbs -->
+<div class="odak-bg-orbs">
+    <div class="odak-orb odak-orb-1" style="opacity: 0.3;"></div>
+    <div class="odak-orb odak-orb-2" style="opacity: 0.2;"></div>
+</div>
+
+<div class="container position-relative py-4" style="z-index: 2;">
+
+    <!-- Page Header -->
+    <div class="mb-4 odak-fade-in">
+        <h2 class="fw-bold text-white mb-1">
+            <i class="bi bi-calendar3 me-2" style="color: var(--odak-accent);"></i>Takvim
+        </h2>
+        <p class="text-secondary mb-0">Görevlerini aylık takvim üzerinde takip et.</p>
+    </div>
+
+    <!-- Loading -->
+    <div id="calendar-loading" class="text-center py-5 odak-fade-in">
+        <div class="spinner-border text-info" role="status"></div>
+        <p class="mt-3 text-secondary">Takvim yükleniyor...</p>
+    </div>
+
+    <!-- Calendar -->
+    <div id="calendar-content" style="display: none;" class="odak-slide-up">
+        <div class="calendar-container">
+            <!-- Header -->
+            <div class="calendar-header">
+                <button class="calendar-nav-btn" id="cal-prev">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <span class="calendar-month-title" id="cal-month-title">Nisan 2026</span>
+                <button class="calendar-nav-btn" id="cal-next">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid" id="cal-grid">
+                <!-- Day headers -->
+                <div class="calendar-day-header">Pzt</div>
+                <div class="calendar-day-header">Sal</div>
+                <div class="calendar-day-header">Çar</div>
+                <div class="calendar-day-header">Per</div>
+                <div class="calendar-day-header">Cum</div>
+                <div class="calendar-day-header">Cmt</div>
+                <div class="calendar-day-header">Paz</div>
+                <!-- Days will be filled by JS -->
+            </div>
+
+            <!-- Legend -->
+            <div class="calendar-legend">
+                <div class="calendar-legend-item">
+                    <div class="calendar-legend-dot completed"></div>
+                    <span>Tamamlanan</span>
+                </div>
+                <div class="calendar-legend-item">
+                    <div class="calendar-legend-dot pending"></div>
+                    <span>Devam Eden</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/calendar.js"></script>
+{% endblock %}

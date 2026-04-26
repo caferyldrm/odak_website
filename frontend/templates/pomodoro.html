@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Pomodoro Timer{% endblock %}
+{% block meta_description %}Odak Pomodoro Timer — Görev bazlı odaklanma zamanlayıcısı ile üretkenliğini artır.{% endblock %}
+
+{% block content %}
+<!-- Background Subtle Orbs -->
+<div class="odak-bg-orbs">
+    <div class="odak-orb odak-orb-1" style="opacity: 0.3;"></div>
+    <div class="odak-orb odak-orb-2" style="opacity: 0.2;"></div>
+</div>
+
+<div class="container position-relative py-4" style="z-index: 2;">
+
+    <!-- Page Header -->
+    <div class="mb-4 odak-fade-in">
+        <h2 class="fw-bold text-white mb-1">
+            <i class="bi bi-stopwatch me-2" style="color: var(--odak-accent);"></i>Pomodoro Timer
+        </h2>
+        <p class="text-secondary mb-0">Odaklanma tekniği ile görevlerini verimli tamamla.</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Timer Column -->
+        <div class="col-lg-8">
+            <div class="card odak-glass-card border-0 odak-slide-up">
+                <div class="card-body p-4">
+                    <!-- Mode Tabs -->
+                    <div class="pomodoro-mode-tabs mb-4">
+                        <button class="pomodoro-mode-tab active" data-mode="focus" id="pomo-tab-focus">
+                            🎯 Odaklanma
+                        </button>
+                        <button class="pomodoro-mode-tab" data-mode="short" id="pomo-tab-short">
+                            ☕ Kısa Mola
+                        </button>
+                        <button class="pomodoro-mode-tab" data-mode="long" id="pomo-tab-long">
+                            🌿 Uzun Mola
+                        </button>
+                    </div>
+
+                    <!-- Timer -->
+                    <div class="pomodoro-timer-container">
+                        <!-- SVG Circle -->
+                        <div class="pomodoro-circle">
+                            <svg viewBox="0 0 200 200">
+                                <defs>
+                                    <linearGradient id="pomodoroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color: #7c3aed;" />
+                                        <stop offset="100%" style="stop-color: #06b6d4;" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="pomodoro-circle-bg" cx="100" cy="100" r="90" />
+                                <circle class="pomodoro-circle-progress" cx="100" cy="100" r="90"
+                                        id="pomo-progress-ring"
+                                        stroke-dasharray="565.48"
+                                        stroke-dashoffset="0" />
+                            </svg>
+                            <div class="pomodoro-timer-display">
+                                <span class="pomodoro-time" id="pomo-time">25:00</span>
+                                <span class="pomodoro-label" id="pomo-mode-label">Odaklanma</span>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="pomodoro-controls">
+                            <button class="pomodoro-btn pomodoro-btn-secondary" id="pomo-reset" title="Sıfırla">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                            </button>
+                            <button class="pomodoro-btn pomodoro-btn-start" id="pomo-start" title="Başlat">
+                                <i class="bi bi-play-fill" id="pomo-start-icon"></i>
+                            </button>
+                            <button class="pomodoro-btn pomodoro-btn-secondary" id="pomo-skip" title="Atla">
+                                <i class="bi bi-skip-forward-fill"></i>
+                            </button>
+                        </div>
+
+                        <!-- Session Dots -->
+                        <div class="pomodoro-session-count">
+                            <span>🍅</span>
+                            <div class="pomodoro-session-dots" id="pomo-session-dots">
+                                <div class="pomodoro-session-dot"></div>
+                                <div class="pomodoro-session-dot"></div>
+                                <div class="pomodoro-session-dot"></div>
+                                <div class="pomodoro-session-dot"></div>
+                            </div>
+                            <span id="pomo-session-text">0 / 4</span>
+                        </div>
+
+                        <!-- Task Select -->
+                        <select class="form-select pomodoro-task-select" id="pomo-task-select">
+                            <option value="">Görev seç (opsiyonel)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div class="col-lg-4">
+            <!-- Stats -->
+            <div class="card odak-glass-card border-0 mb-3 odak-slide-up" style="animation-delay: .1s;">
+                <div class="card-body p-3">
+                    <h6 class="fw-semibold text-white mb-3">
+                        <i class="bi bi-graph-up-arrow me-2 text-info"></i>Bugünkü Özet
+                    </h6>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-secondary small">Tamamlanan Pomodoro</span>
+                        <span class="fw-bold text-white" id="pomo-today-count">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-secondary small">Toplam Odaklanma</span>
+                        <span class="fw-bold text-white" id="pomo-today-minutes">0 dk</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-secondary small">Toplam (Tüm Zamanlar)</span>
+                        <span class="fw-bold text-white" id="pomo-total-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="card odak-glass-card border-0 odak-slide-up" style="animation-delay: .2s;">
+                <div class="card-body p-3">
+                    <h6 class="fw-semibold text-white mb-3">
+                        <i class="bi bi-lightbulb me-2 text-warning"></i>Pomodoro İpuçları
+                    </h6>
+                    <div class="coach-tip mb-2">
+                        <small class="text-secondary">
+                            <strong class="text-light">25 dk odaklan</strong> — Tek bir göreve tamamen konsantre ol. Telefonu sessize al.
+                        </small>
+                    </div>
+                    <div class="coach-tip mb-2">
+                        <small class="text-secondary">
+                            <strong class="text-light">5 dk mola ver</strong> — Kalk, su iç, gözlerini dinlendir.
+                        </small>
+                    </div>
+                    <div class="coach-tip">
+                        <small class="text-secondary">
+                            <strong class="text-light">4 pomodoro sonrası</strong> — 15 dk uzun mola yap. Beynini ödüllendir!
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/pomodoro.js"></script>
+{% endblock %}

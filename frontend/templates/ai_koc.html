@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}AI Koç{% endblock %}
+{% block meta_description %}Odak AI Koç - Hedeflerine ulaşman için kişiselleştirilmiş yönlendirme ve motivasyon.{% endblock %}
+
+{% block content %}
+<!-- Background Orbs -->
+<div class="odak-bg-orbs">
+    <div class="odak-orb odak-orb-1" style="opacity: 0.25;"></div>
+    <div class="odak-orb odak-orb-2" style="opacity: 0.2;"></div>
+    <div class="odak-orb odak-orb-3" style="opacity: 0.15;"></div>
+</div>
+
+<div class="container position-relative py-4" style="z-index: 2;">
+
+    <!-- ─── Page Header ─── -->
+    <div class="mb-4 odak-fade-in d-flex align-items-center gap-3">
+        <img src="/static/img/ai_coach.png" alt="AI Koç" class="rounded-circle shadow-lg" style="width: 72px; height: 72px; object-fit: cover; border: 2px solid rgba(6, 182, 212, 0.5);">
+        <div>
+            <h2 class="fw-bold text-white mb-1">AI Koç</h2>
+            <p class="text-secondary mb-0">Kişisel üretkenlik koçun • Sohbet et, içgörü al, haftalık raporunu gör</p>
+        </div>
+    </div>
+
+    <!-- ─── Loading State ─── -->
+    <div id="coach-loading" class="text-center py-5">
+        <div class="spinner-border text-info mb-3" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Yükleniyor...</span>
+        </div>
+        <p class="text-secondary">Veriler hazırlanıyor...</p>
+    </div>
+
+    <!-- ─── Main Content (hidden until loaded) ─── -->
+    <div id="coach-content" class="d-none">
+        <div class="row g-4">
+
+            <!-- ═══ Sol Panel: Tab'lı İçerik ═══ -->
+            <div class="col-lg-8">
+
+                <!-- Durum Özeti (Quick Status) -->
+                <div class="card odak-glass-card border-0 mb-4 odak-slide-up" id="coach-status-card">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="coach-status-icon" id="coach-emoji">🤖</div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <span class="badge rounded-pill fs-6" id="coach-status-badge">Analiz</span>
+                                </div>
+                                <p class="text-light mb-0 small" id="coach-message">Mesaj yükleniyor...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Tabs -->
+                <div class="coach-section-tabs odak-slide-up" style="animation-delay: .1s;">
+                    <button class="coach-tab active" data-tab="chat" id="tab-btn-chat">
+                        <i class="bi bi-chat-dots-fill"></i> Sohbet
+                    </button>
+                    <button class="coach-tab" data-tab="insights" id="tab-btn-insights">
+                        <i class="bi bi-lightbulb-fill"></i> İçgörüler
+                    </button>
+                    <button class="coach-tab" data-tab="report" id="tab-btn-report">
+                        <i class="bi bi-graph-up"></i> Haftalık Rapor
+                    </button>
+                </div>
+
+                <!-- ═══ TAB 1: Chat ═══ -->
+                <div class="coach-tab-content active odak-slide-up" id="tab-chat" style="animation-delay: .15s;">
+                    <div class="coach-chat-container">
+                        <!-- Chat Header with Clear Button -->
+                        <div class="coach-chat-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-memory text-info"></i>
+                                <small class="text-secondary">Hafıza aktif — önceki sohbetlerini hatırlıyorum</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-secondary coach-chat-clear-btn" id="chat-clear-btn" title="Sohbet geçmişini temizle">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </div>
+
+                        <!-- Quick Action Buttons -->
+                        <div class="coach-quick-actions">
+                            <button class="chat-quick-action" data-message="Bugün ne yapmalıyım?">
+                                <i class="bi bi-calendar-check"></i> Bugünün Planı
+                            </button>
+                            <button class="chat-quick-action" data-message="Bana motivasyon ver, enerjimi yükselt!">
+                                <i class="bi bi-lightning-fill"></i> Motivasyon
+                            </button>
+                            <button class="chat-quick-action" data-message="İlerlememi değerlendir, güçlü ve zayıf yönlerimi söyle">
+                                <i class="bi bi-graph-up-arrow"></i> İlerleme Analizi
+                            </button>
+                            <button class="chat-quick-action" data-message="Verimlilik ipucu ver, bugün nasıl daha üretken olabilirim?">
+                                <i class="bi bi-lightbulb"></i> Verimlilik İpucu
+                            </button>
+                        </div>
+
+                        <!-- Messages Area -->
+                        <div class="coach-chat-messages" id="chat-messages">
+                            <!-- Welcome Message -->
+                            <div class="chat-bubble chat-bubble-ai">
+                                <div class="chat-avatar">
+                                    <i class="bi bi-robot"></i> Odak AI Koç
+                                </div>
+                                <div>Merhaba! 👋 Ben senin kişisel koçunum. Hedeflerin, görevlerin veya motivasyonun hakkında sorularını bekliyorum. Ne sormak istersin?</div>
+                            </div>
+                        </div>
+
+                        <!-- Input Area -->
+                        <div class="coach-chat-input-area">
+                            <textarea class="coach-chat-input" id="chat-input"
+                                      placeholder="Koçuna bir mesaj yaz..."
+                                      rows="1" maxlength="500"></textarea>
+                            <button class="coach-chat-send-btn" id="chat-send-btn" title="Gönder">
+                                <i class="bi bi-send-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ TAB 2: Insights ═══ -->
+                <div class="coach-tab-content" id="tab-insights">
+                    <div id="insights-loading" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm text-info mb-2" role="status"></div>
+                        <p class="text-secondary small mb-0">İçgörüler oluşturuluyor...</p>
+                    </div>
+                    <div id="insights-content" class="d-none">
+                        <div class="row g-3" id="insights-cards">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ TAB 3: Weekly Report ═══ -->
+                <div class="coach-tab-content" id="tab-report">
+                    <div id="report-loading" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm text-info mb-2" role="status"></div>
+                        <p class="text-secondary small mb-0">Haftalık rapor hazırlanıyor...</p>
+                    </div>
+                    <div id="report-content" class="d-none">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+
+                <!-- ─── Hedef Detay Kartları ─── -->
+                <div id="goals-detail-area" class="mt-4 odak-slide-up" style="animation-delay: .2s;">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </div>
+
+            <!-- ═══ Sağ Panel: İstatistikler ═══ -->
+            <div class="col-lg-4">
+                <!-- İpucu Kartı -->
+                <div class="card odak-glass-card border-0 mb-3 odak-slide-up" style="animation-delay: .05s;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-lightbulb-fill text-warning fs-5 mt-1"></i>
+                            <div>
+                                <small class="text-uppercase text-secondary fw-medium d-block mb-1" style="letter-spacing: 1px; font-size: .65rem;">Günün İpucu</small>
+                                <p class="text-light mb-0 small" id="coach-tip">Yükleniyor...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Genel İstatistik -->
+                <div class="card odak-glass-card border-0 mb-3 odak-slide-up" style="animation-delay: .1s;">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold text-white mb-3">
+                            <i class="bi bi-bar-chart-fill me-2 text-info"></i>Genel Bakış
+                        </h6>
+
+                        <!-- Overall Progress -->
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-secondary">Toplam İlerleme</small>
+                                <small class="fw-semibold text-white" id="overall-pct">0%</small>
+                            </div>
+                            <div class="progress odak-progress" style="height: 8px;">
+                                <div class="progress-bar odak-progress-bar" id="overall-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="row g-2 text-center mt-2">
+                            <div class="col-4">
+                                <div class="p-2 rounded-3" style="background: rgba(124,58,237,0.1);">
+                                    <div class="fw-bold text-white" id="side-total-tasks">0</div>
+                                    <small class="text-secondary" style="font-size:.7rem;">Görev</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 rounded-3" style="background: rgba(16,185,129,0.1);">
+                                    <div class="fw-bold text-success" id="side-completed">0</div>
+                                    <small class="text-secondary" style="font-size:.7rem;">Tamam</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 rounded-3" style="background: rgba(245,158,11,0.1);">
+                                    <div class="fw-bold text-warning" id="side-remaining">0</div>
+                                    <small class="text-secondary" style="font-size:.7rem;">Kalan</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seviye & XP -->
+                <div class="card odak-glass-card border-0 mb-3 odak-slide-up" style="animation-delay: .2s;">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold text-white mb-3">
+                            <i class="bi bi-lightning-fill me-2 text-warning"></i>Seviye & XP
+                        </h6>
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2"
+                                 style="width:72px;height:72px;background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(6,182,212,0.2));border:2px solid rgba(124,58,237,0.3);">
+                                <span class="fs-3 fw-bold text-white" id="side-level">1</span>
+                            </div>
+                            <div class="small text-secondary">Seviye</div>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <small class="text-secondary">XP</small>
+                            <small class="text-white fw-medium"><span id="side-xp">0</span> XP</small>
+                        </div>
+                        <div class="progress odak-progress" style="height: 6px;">
+                            <div class="progress-bar odak-progress-bar" id="side-xp-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Streak -->
+                <div class="card odak-glass-card border-0 odak-slide-up" style="animation-delay: .3s;">
+                    <div class="card-body p-4 text-center">
+                        <div class="fs-1 mb-2">🔥</div>
+                        <h3 class="fw-bold text-white mb-0" id="side-streak">0</h3>
+                        <small class="text-secondary">Günlük Seri</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/coach.js"></script>
+{% endblock %}

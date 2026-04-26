@@ -1,0 +1,1560 @@
+/* ════════════════════════════════════════════
+   ODAK - Kişisel Üretkenlik Uygulaması
+   Bootstrap 5 Dark Theme - Custom Overrides
+   ════════════════════════════════════════════ */
+
+/* ─── CSS Variables ─── */
+:root,
+[data-bs-theme="dark"] {
+    --odak-primary: #7c3aed;
+    --odak-primary-hover: #6d28d9;
+    --odak-primary-light: #a78bfa;
+    --odak-accent: #06b6d4;
+    --odak-accent-light: #67e8f9;
+    --odak-bg-body: #0a0c1a;
+    --odak-bg-card: rgba(17, 20, 39, 0.75);
+    --odak-bg-input: rgba(22, 26, 48, 0.8);
+    --odak-border: rgba(55, 65, 100, 0.4);
+    --odak-green: #10b981;
+    --odak-amber: #f59e0b;
+    --odak-red: #ef4444;
+    --bs-body-bg: var(--odak-bg-body);
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --bs-border-radius: 0.75rem;
+    --bs-border-radius-lg: 1rem;
+}
+
+/* ─── Body ─── */
+.odak-body {
+    background: var(--odak-bg-body);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Background Animated Orbs ─── */
+.odak-bg-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.odak-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: odak-pulse 8s ease-in-out infinite;
+}
+
+.odak-orb-1 {
+    width: 400px; height: 400px;
+    top: 15%; left: -5%;
+    background: rgba(124, 58, 237, 0.15);
+}
+
+.odak-orb-2 {
+    width: 350px; height: 350px;
+    bottom: 10%; right: -5%;
+    background: rgba(6, 182, 212, 0.12);
+    animation-delay: 3s;
+}
+
+.odak-orb-3 {
+    width: 500px; height: 500px;
+    top: 40%; left: 40%;
+    background: rgba(99, 102, 241, 0.08);
+    animation-delay: 5s;
+}
+
+@keyframes odak-pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50%      { opacity: 0.8; transform: scale(1.12); }
+}
+
+/* ─── Brand Icon ─── */
+.odak-brand-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--odak-primary), var(--odak-accent));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.25);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.odak-brand-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.35);
+}
+
+.odak-brand-icon-sm {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    font-size: .9rem;
+}
+
+.odak-brand-icon-lg {
+    width: 72px; height: 72px;
+    border-radius: 20px;
+    font-size: 1.8rem;
+    box-shadow: 0 8px 40px rgba(124, 58, 237, 0.3);
+}
+
+.odak-brand-text {
+    background: linear-gradient(135deg, var(--odak-primary-light), var(--odak-accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ─── Navbar ─── */
+.odak-navbar {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(10, 12, 26, 0.8) !important;
+    border-bottom: 1px solid var(--odak-border);
+}
+
+.odak-navbar .nav-link {
+    color: rgba(148, 163, 184, 0.8);
+    transition: color .3s ease;
+    font-weight: 500;
+    font-size: .9rem;
+}
+
+.odak-navbar .nav-link:hover {
+    color: #e2e8f0;
+}
+
+.odak-navbar .nav-link.active {
+    color: var(--odak-primary-light) !important;
+    position: relative;
+}
+
+.odak-navbar .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--odak-primary), var(--odak-accent));
+    border-radius: 2px;
+}
+
+/* ─── Coach Components ─── */
+.coach-status-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(124, 58, 237, 0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+}
+
+.coach-message-box {
+    background: rgba(6, 182, 212, 0.08);
+    border-left: 4px solid rgba(6, 182, 212, 0.4);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: all .5s ease;
+}
+
+.coach-tip {
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.15);
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+/* ─── Avatar ─── */
+.odak-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--odak-primary), var(--odak-accent));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+/* ─── Badges ─── */
+.odak-badge-streak {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(239, 68, 68, 0.15));
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fbbf24;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: .78rem;
+}
+
+.odak-badge-level {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(6, 182, 212, 0.15));
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    color: var(--odak-primary-light);
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: .78rem;
+}
+
+/* ─── Glass Card ─── */
+.odak-glass-card {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--odak-bg-card) !important;
+    border: 1px solid var(--odak-border) !important;
+    border-radius: var(--bs-border-radius-lg);
+}
+
+/* ─── Auth Tabs ─── */
+.odak-auth-tabs {
+    background: rgba(22, 26, 48, 0.6);
+    border-radius: var(--bs-border-radius);
+    padding: 4px;
+}
+
+.odak-auth-tabs .nav-link {
+    border-radius: calc(var(--bs-border-radius) - 2px);
+    color: rgba(148, 163, 184, 0.8);
+    transition: all .3s ease;
+    border: none;
+    padding: 10px 16px;
+}
+
+.odak-auth-tabs .nav-link:hover {
+    color: #e2e8f0;
+}
+
+.odak-auth-tabs .nav-link.active {
+    background: linear-gradient(135deg, var(--odak-primary), #4f46e5);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+/* ─── Inputs ─── */
+.odak-input {
+    background: var(--odak-bg-input) !important;
+    border-color: var(--odak-border) !important;
+    color: #e2e8f0 !important;
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.odak-input:focus {
+    border-color: var(--odak-primary) !important;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15) !important;
+}
+
+.odak-input::placeholder {
+    color: rgba(148, 163, 184, 0.5);
+}
+
+.odak-input-icon {
+    background: var(--odak-bg-input) !important;
+    border-color: var(--odak-border) !important;
+    color: rgba(148, 163, 184, 0.6);
+}
+
+/* ─── Buttons ─── */
+.odak-btn-primary {
+    background: linear-gradient(135deg, var(--odak-primary), #4f46e5);
+    border: none;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    transition: all .3s ease;
+}
+
+.odak-btn-primary:hover {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    box-shadow: 0 6px 25px rgba(124, 58, 237, 0.4);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.odak-btn-primary:active {
+    transform: translateY(0);
+}
+
+.odak-btn-accent {
+    background: linear-gradient(135deg, var(--odak-accent), var(--odak-primary));
+    border: none;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+    transition: all .3s ease;
+}
+
+.odak-btn-accent:hover {
+    background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+    box-shadow: 0 6px 25px rgba(6, 182, 212, 0.4);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+/* ─── Stat Cards ─── */
+.odak-stat-card {
+    backdrop-filter: blur(20px);
+    background: var(--odak-bg-card) !important;
+    border: 1px solid var(--odak-border) !important;
+    border-radius: var(--bs-border-radius-lg);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.odak-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.odak-stat-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+}
+
+.odak-stat-icon-purple { background: rgba(124, 58, 237, 0.15); color: var(--odak-primary-light); }
+.odak-stat-icon-green  { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+.odak-stat-icon-cyan   { background: rgba(6, 182, 212, 0.15);  color: var(--odak-accent-light); }
+.odak-stat-icon-amber  { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+/* ─── Progress Bar ─── */
+.odak-progress {
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.odak-progress-bar {
+    background: linear-gradient(90deg, var(--odak-primary), var(--odak-accent));
+    border-radius: 9999px;
+    transition: width .8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Empty State Icon ─── */
+.odak-empty-icon {
+    width: 64px; height: 64px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(6, 182, 212, 0.15));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--odak-primary-light);
+}
+
+/* ─── Modal ─── */
+.odak-modal {
+    background: rgba(17, 20, 39, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--odak-border);
+    border-radius: var(--bs-border-radius-lg);
+}
+
+/* ─── Dropdown ─── */
+.odak-dropdown {
+    background: rgba(17, 20, 39, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--odak-border);
+}
+
+.odak-dropdown .dropdown-item {
+    color: #94a3b8;
+    transition: background .2s, color .2s;
+    border-radius: 6px;
+    margin: 2px 4px;
+    padding: 8px 12px;
+}
+
+.odak-dropdown .dropdown-item:hover {
+    background: rgba(124, 58, 237, 0.15);
+    color: #e2e8f0;
+}
+
+/* ─── Toast Custom ─── */
+.odak-toast {
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--odak-border);
+    border-radius: var(--bs-border-radius);
+}
+
+.odak-toast.toast-success { border-left: 4px solid var(--odak-green); }
+.odak-toast.toast-error   { border-left: 4px solid var(--odak-red); }
+.odak-toast.toast-info    { border-left: 4px solid var(--odak-accent); }
+.odak-toast.toast-warning { border-left: 4px solid var(--odak-amber); }
+
+/* ─── Footer ─── */
+.odak-footer {
+    background: rgba(10, 12, 26, 0.6);
+    border-top: 1px solid var(--odak-border);
+}
+
+/* ─── Animations ─── */
+@keyframes odak-fade-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes odak-slide-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.odak-fade-in {
+    animation: odak-fade-in .6s ease-out both;
+}
+
+.odak-slide-up {
+    animation: odak-slide-up .7s ease-out both;
+}
+
+/* ─── Utility ─── */
+.letter-spacing-1 { letter-spacing: 1px; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); }
+
+/* ─── Form validation custom ─── */
+.was-validated .form-control:valid,
+.was-validated .form-select:valid {
+    border-color: var(--odak-green) !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+}
+
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+    border-color: var(--odak-red) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* ─── AI Coach Chat ─── */
+.coach-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 420px;
+    background: rgba(10, 12, 26, 0.5);
+    border-radius: 16px;
+    border: 1px solid var(--odak-border);
+    overflow: hidden;
+}
+
+.coach-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-bubble {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    animation: chatBubbleIn 0.3s ease-out;
+    word-wrap: break-word;
+}
+
+.chat-bubble-user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--odak-primary), #4f46e5);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-ai {
+    align-self: flex-start;
+    background: rgba(30, 41, 59, 0.8);
+    color: #e2e8f0;
+    border: 1px solid rgba(55, 65, 100, 0.3);
+    border-bottom-left-radius: 4px;
+}
+
+.chat-bubble-ai .chat-avatar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    color: var(--odak-accent-light);
+    font-weight: 600;
+}
+
+@keyframes chatBubbleIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Typing Indicator */
+.chat-typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    align-self: flex-start;
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-typing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--odak-accent);
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.chat-typing-dot:nth-child(1) { animation-delay: 0s; }
+.chat-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30%           { transform: translateY(-8px); opacity: 1; }
+}
+
+/* Chat Input */
+.coach-chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(17, 20, 39, 0.9);
+    border-top: 1px solid var(--odak-border);
+}
+
+.coach-chat-input {
+    flex: 1;
+    background: rgba(22, 26, 48, 0.8) !important;
+    border: 1px solid var(--odak-border) !important;
+    border-radius: 12px !important;
+    color: #e2e8f0 !important;
+    padding: 10px 16px !important;
+    font-size: 0.9rem;
+    transition: border-color 0.3s;
+    resize: none;
+    min-height: 42px;
+    max-height: 80px;
+}
+
+.coach-chat-input:focus {
+    border-color: var(--odak-primary) !important;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15) !important;
+    outline: none;
+}
+
+.coach-chat-input::placeholder {
+    color: rgba(148, 163, 184, 0.5);
+}
+
+.coach-chat-send-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--odak-primary), var(--odak-accent));
+    border: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.coach-chat-send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+
+.coach-chat-send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ─── Insight Cards ─── */
+.insight-card {
+    backdrop-filter: blur(20px);
+    background: var(--odak-bg-card) !important;
+    border: 1px solid var(--odak-border) !important;
+    border-radius: var(--bs-border-radius-lg);
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.insight-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+}
+
+.insight-card-trend::before {
+    background: linear-gradient(90deg, var(--odak-accent), #22d3ee);
+}
+
+.insight-card-warning::before {
+    background: linear-gradient(90deg, var(--odak-amber), #f97316);
+}
+
+.insight-card-motivation::before {
+    background: linear-gradient(90deg, var(--odak-primary), #8b5cf6);
+}
+
+.insight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.insight-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.insight-icon-trend {
+    background: rgba(6, 182, 212, 0.15);
+}
+
+.insight-icon-warning {
+    background: rgba(245, 158, 11, 0.15);
+}
+
+.insight-icon-motivation {
+    background: rgba(124, 58, 237, 0.15);
+}
+
+/* ─── Weekly Report ─── */
+.weekly-report-card {
+    backdrop-filter: blur(20px);
+    background: var(--odak-bg-card) !important;
+    border: 1px solid var(--odak-border) !important;
+    border-radius: var(--bs-border-radius-lg);
+    overflow: hidden;
+    position: relative;
+}
+
+.weekly-report-header {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
+    border-bottom: 1px solid var(--odak-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.weekly-score-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+    position: relative;
+}
+
+.weekly-score-circle::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(
+        var(--odak-primary) var(--score-pct, 0%),
+        rgba(55, 65, 100, 0.3) var(--score-pct, 0%)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.weekly-report-body {
+    padding: 20px 24px;
+}
+
+.report-strength-item, .report-improve-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+}
+
+.report-strength-item::before {
+    content: '✓';
+    color: var(--odak-green);
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.report-improve-item::before {
+    content: '↗';
+    color: var(--odak-amber);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.report-tip-box {
+    background: rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 16px;
+}
+
+/* ─── Section Tabs ─── */
+.coach-section-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(22, 26, 48, 0.6);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.coach-tab {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: rgba(148, 163, 184, 0.7);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.coach-tab:hover {
+    color: #e2e8f0;
+    background: rgba(30, 41, 59, 0.5);
+}
+
+.coach-tab.active {
+    background: linear-gradient(135deg, var(--odak-primary), #4f46e5);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.coach-tab-content {
+    display: none;
+    animation: odak-fade-in 0.4s ease-out;
+}
+
+.coach-tab-content.active {
+    display: block;
+}
+
+/* ─── Welcome Card ─── */
+.coach-welcome-card {
+    text-align: center;
+    padding: 32px 20px;
+}
+
+.coach-welcome-card .coach-welcome-emoji {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* ─── Responsive Tweaks ─── */
+@media (max-width: 576px) {
+    .odak-brand-icon-lg {
+        width: 60px; height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .odak-stat-card .card-body h3 {
+        font-size: 1.4rem;
+    }
+
+    .odak-badge-streak,
+    .odak-badge-level {
+        padding: 4px 10px;
+        font-size: .7rem;
+    }
+}
+
+/* ════════════════════════════════════════════
+   POMODORO TIMER
+   ════════════════════════════════════════════ */
+
+.pomodoro-timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.pomodoro-circle {
+    position: relative;
+    width: 280px;
+    height: 280px;
+}
+
+.pomodoro-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.pomodoro-circle-bg {
+    fill: none;
+    stroke: rgba(55, 65, 100, 0.3);
+    stroke-width: 6;
+}
+
+.pomodoro-circle-progress {
+    fill: none;
+    stroke: url(#pomodoroGradient);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+}
+
+.pomodoro-timer-display {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.pomodoro-time {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.pomodoro-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--odak-accent-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.pomodoro-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.pomodoro-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #fff;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.pomodoro-btn-start {
+    width: 72px;
+    height: 72px;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, var(--odak-primary), var(--odak-accent));
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+}
+
+.pomodoro-btn-start:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 30px rgba(124, 58, 237, 0.5);
+}
+
+.pomodoro-btn-secondary {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--odak-border);
+}
+
+.pomodoro-btn-secondary:hover {
+    background: rgba(55, 65, 100, 0.5);
+    transform: scale(1.05);
+}
+
+.pomodoro-mode-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(22, 26, 48, 0.6);
+    border-radius: 12px;
+}
+
+.pomodoro-mode-tab {
+    flex: 1;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: rgba(148, 163, 184, 0.7);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.pomodoro-mode-tab:hover {
+    color: #e2e8f0;
+    background: rgba(30, 41, 59, 0.5);
+}
+
+.pomodoro-mode-tab.active {
+    background: linear-gradient(135deg, var(--odak-primary), #4f46e5);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.pomodoro-session-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--odak-accent-light);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.pomodoro-session-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.pomodoro-session-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(55, 65, 100, 0.4);
+    transition: all 0.3s;
+}
+
+.pomodoro-session-dot.completed {
+    background: var(--odak-accent);
+    box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+.pomodoro-task-select {
+    background: var(--odak-bg-input) !important;
+    border: 1px solid var(--odak-border) !important;
+    border-radius: 12px !important;
+    color: #e2e8f0 !important;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    width: 100%;
+    max-width: 360px;
+}
+
+@keyframes pomoPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.3); }
+    50% { box-shadow: 0 0 0 20px rgba(124, 58, 237, 0); }
+}
+
+.pomodoro-btn-start.running {
+    animation: pomoPulse 2s infinite;
+}
+
+/* ════════════════════════════════════════════
+   ACHIEVEMENTS / BAŞARIMLAR
+   ════════════════════════════════════════════ */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.achievement-card {
+    backdrop-filter: blur(20px);
+    background: var(--odak-bg-card);
+    border: 1px solid var(--odak-border);
+    border-radius: var(--bs-border-radius-lg);
+    padding: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.achievement-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(6, 182, 212, 0.05));
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.achievement-card:hover::before {
+    opacity: 1;
+}
+
+.achievement-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    border-color: rgba(124, 58, 237, 0.3);
+}
+
+.achievement-card.unlocked {
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.achievement-card.unlocked::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--odak-green), var(--odak-accent));
+}
+
+.achievement-card.locked {
+    opacity: 0.55;
+}
+
+.achievement-card.locked:hover {
+    opacity: 0.75;
+}
+
+.achievement-icon {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.achievement-card:hover .achievement-icon {
+    transform: scale(1.15);
+}
+
+.achievement-card.locked .achievement-icon {
+    filter: grayscale(100%);
+}
+
+.achievement-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.achievement-desc {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+}
+
+.achievement-progress-bar {
+    height: 6px;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.achievement-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--odak-primary), var(--odak-accent));
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.achievement-card.unlocked .achievement-progress-fill {
+    background: linear-gradient(90deg, var(--odak-green), var(--odak-accent));
+}
+
+.achievement-progress-label {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 6px;
+    text-align: right;
+}
+
+.achievement-header-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.achievement-stat-item {
+    text-align: center;
+}
+
+.achievement-stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--odak-primary-light), var(--odak-accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.achievement-stat-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.achievement-unlocked-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--odak-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.75rem;
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+}
+
+/* ════════════════════════════════════════════
+   CALENDAR / TAKVİM
+   ════════════════════════════════════════════ */
+
+.calendar-container {
+    backdrop-filter: blur(20px);
+    background: var(--odak-bg-card);
+    border: 1px solid var(--odak-border);
+    border-radius: var(--bs-border-radius-lg);
+    overflow: hidden;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(6, 182, 212, 0.08));
+    border-bottom: 1px solid var(--odak-border);
+}
+
+.calendar-month-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.calendar-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--odak-border);
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.calendar-nav-btn:hover {
+    background: rgba(124, 58, 237, 0.2);
+    color: #fff;
+    border-color: rgba(124, 58, 237, 0.3);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-day-header {
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--odak-border);
+}
+
+.calendar-day {
+    min-height: 90px;
+    padding: 8px;
+    border-right: 1px solid rgba(55, 65, 100, 0.2);
+    border-bottom: 1px solid rgba(55, 65, 100, 0.2);
+    transition: background 0.2s;
+    cursor: default;
+    position: relative;
+}
+
+.calendar-day:nth-child(7n) {
+    border-right: none;
+}
+
+.calendar-day:hover {
+    background: rgba(124, 58, 237, 0.05);
+}
+
+.calendar-day.other-month {
+    opacity: 0.3;
+}
+
+.calendar-day.today {
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.calendar-day.today .calendar-day-number {
+    background: linear-gradient(135deg, var(--odak-primary), var(--odak-accent));
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 8px;
+}
+
+.calendar-day-number {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.calendar-task-dot {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin: 1px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    line-height: 1.3;
+}
+
+.calendar-task-dot.completed {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+}
+
+.calendar-task-dot.pending {
+    background: rgba(124, 58, 237, 0.15);
+    color: var(--odak-primary-light);
+}
+
+.calendar-legend {
+    display: flex;
+    gap: 16px;
+    padding: 12px 24px;
+    border-top: 1px solid var(--odak-border);
+}
+
+.calendar-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.calendar-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.calendar-legend-dot.completed { background: rgba(16, 185, 129, 0.6); }
+.calendar-legend-dot.pending { background: rgba(124, 58, 237, 0.6); }
+
+/* ════════════════════════════════════════════
+   STATISTICS / İSTATİSTİK
+   ════════════════════════════════════════════ */
+
+.stats-card {
+    backdrop-filter: blur(20px);
+    background: var(--odak-bg-card);
+    border: 1px solid var(--odak-border);
+    border-radius: var(--bs-border-radius-lg);
+    padding: 24px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.stats-card-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.stats-card-subtitle {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.stats-chart-container {
+    position: relative;
+    height: 260px;
+}
+
+.stats-big-number {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--odak-primary-light), var(--odak-accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.stats-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.stats-detail-item {
+    background: rgba(22, 26, 48, 0.6);
+    border: 1px solid rgba(55, 65, 100, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stats-detail-item:hover {
+    border-color: rgba(124, 58, 237, 0.3);
+    transform: translateY(-2px);
+}
+
+.stats-detail-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.stats-detail-label {
+    font-size: 0.72rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* ─── Navbar Dropdown Active Highlight ─── */
+.odak-navbar .dropdown-item.active {
+    background: rgba(124, 58, 237, 0.2);
+    color: var(--odak-primary-light);
+}
+
+/* ─── Tool pages responsive ─── */
+@media (max-width: 768px) {
+    .pomodoro-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .pomodoro-time {
+        font-size: 2.5rem;
+    }
+
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 4px;
+    }
+
+    .calendar-task-dot {
+        font-size: 0.6rem;
+    }
+
+    .stats-chart-container {
+        height: 200px;
+    }
+}
+
+/* ════════════════════════════════════════════
+   AI KOÇ CHAT UPGRADES
+   ════════════════════════════════════════════ */
+
+/* Chat Header — Memory indicator + Clear */
+.coach-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(22, 26, 48, 0.6);
+    border-bottom: 1px solid var(--odak-border);
+    border-radius: var(--bs-border-radius-lg) var(--bs-border-radius-lg) 0 0;
+}
+
+.coach-chat-clear-btn {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border-color: rgba(55, 65, 100, 0.4);
+    color: #64748b;
+    transition: all 0.3s;
+}
+
+.coach-chat-clear-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+
+/* Quick Action Buttons */
+.coach-quick-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    background: rgba(22, 26, 48, 0.3);
+    border-bottom: 1px solid rgba(55, 65, 100, 0.15);
+}
+
+.coach-quick-actions::-webkit-scrollbar {
+    display: none;
+}
+
+.chat-quick-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    background: rgba(124, 58, 237, 0.08);
+    color: var(--odak-primary-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.chat-quick-action:hover {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(6, 182, 212, 0.15));
+    border-color: rgba(124, 58, 237, 0.4);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+
+.chat-quick-action i {
+    font-size: 0.82rem;
+}
+
+/* Chat Timestamps */
+.chat-timestamp {
+    font-size: 0.65rem;
+    color: #475569;
+    margin-left: auto;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.chat-bubble-user .chat-timestamp {
+    display: block;
+    text-align: right;
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.chat-bubble-ai .chat-timestamp {
+    float: right;
+    margin-top: 2px;
+}
+
+/* Markdown Rendering in Chat */
+.chat-content-rendered {
+    line-height: 1.65;
+}
+
+.chat-content-rendered strong {
+    color: #e2e8f0;
+    font-weight: 700;
+}
+
+.chat-content-rendered em {
+    color: var(--odak-accent-light);
+    font-style: italic;
+}
+
+.chat-inline-code {
+    background: rgba(124, 58, 237, 0.15);
+    color: var(--odak-primary-light);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.82em;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.chat-list {
+    margin: 8px 0;
+    padding-left: 18px;
+}
+
+.chat-list li {
+    margin-bottom: 3px;
+    color: #cbd5e1;
+    font-size: 0.88em;
+}
+
+/* User text in chat */
+.chat-user-text {
+    line-height: 1.5;
+}
+
+/* ─── Chat container adjustments ─── */
+.coach-chat-container {
+    border-radius: var(--bs-border-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--odak-border);
+    background: rgba(15, 19, 36, 0.5);
+}
+
+.coach-chat-messages {
+    padding: 16px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
